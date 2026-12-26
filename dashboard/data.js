@@ -5,12 +5,12 @@ window.PORTFOLIO = {
   role: "QA Engineer · Security Enthusiast",
   location: "Surabaya, Indonesia",
   summary:
-    "I test software and look for weaknesses in it. This dashboard collects three hands-on projects: UI test automation, a web security lab, and a payment-gateway test lab.",
+    "QA engineer with 4+ years in software. I test web apps and APIs, write automated checks, and am building hands-on experience in security testing. The three projects here are practice labs I built and test myself.",
   contact: { email: "lathif.sihab95@gmail.com", github: "https://github.com/Lathif21", linkedin: "https://www.linkedin.com/in/lathifsihabd/" },
   headline: "I break software on purpose, so your users never find the bug first.",
-  openTo: "Open to QA Engineer and Security roles",
+  openTo: "Open to QA engineer and security roles",
   years: "4+",
-  repoBase: "https://github.com/Lathif21/portofolio/tree/main/",
+  
   skills: [
     { group: "Testing", items: ["Test planning and design", "Manual and exploratory testing", "Bug reporting", "API testing (Postman)", "BDD with Cucumber"] },
     { group: "Automation", items: ["Playwright", "TypeScript", "Page Object Model", "GitLab CI", "GitHub Actions"] },
@@ -25,7 +25,7 @@ window.PORTFOLIO = {
     { role: "Bachelor degree", org: "BINUS University", note: "Graduated April 2025 · Jakarta" },
   ],
   terminal: [
-    "$ npm test   # 03-payment-gateway",
+    "$ npm test   (projects/payment-gateway)",
     "✔ TC-05 settlement notification marks the order paid",
     "✔ TC-10 wrong signature is rejected, order unchanged",
     "✔ TC-12 amount in the notification must match the order",
@@ -40,7 +40,7 @@ window.PORTFOLIO = {
       subtitle: "SauceDemo web shop",
       status: "progress",
       stack: ["Playwright", "TypeScript", "Page Object Model", "GitHub Actions / GitLab CI"],
-      repo: "https://github.com/Lathif21/portofolio/tree/main/01-qa-automation",
+      repo: "https://github.com/Lathif21/portofolio/tree/main/projects/qa-automation",
       summary:
         "A test plan, manual test cases and an automated UI suite for the main shopping flow: login, cart and checkout.",
       metrics: [
@@ -78,7 +78,7 @@ window.PORTFOLIO = {
       subtitle: "DVWA, local Docker only",
       status: "progress",
       stack: ["DVWA", "Docker", "pytest", "OWASP ZAP"],
-      repo: "https://github.com/Lathif21/portofolio/tree/main/02-security-lab",
+      repo: "https://github.com/Lathif21/portofolio/tree/main/projects/security-lab",
       summary:
         "Find, explain, fix and retest common web vulnerabilities in a deliberately vulnerable app that runs only on my own computer.",
       metrics: [
@@ -112,7 +112,7 @@ window.PORTFOLIO = {
       subtitle: "Midtrans sandbox checkout",
       status: "progress",
       stack: ["Node.js", "Express", "Midtrans sandbox", "Postman", "node:test"],
-      repo: "https://github.com/Lathif21/portofolio/tree/main/03-payment-gateway",
+      repo: "https://github.com/Lathif21/portofolio/tree/main/projects/payment-gateway",
       summary:
         "A small checkout tested for function (payment methods, statuses) and for security (forged webhook, price tampering, replayed notifications).",
       metrics: [
