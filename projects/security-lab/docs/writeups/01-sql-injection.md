@@ -12,7 +12,7 @@ The "User ID" field puts your input straight into an SQL query, so a crafted val
 3. Enter `1' OR '1'='1` and note that every user is shown.
 
 ## Evidence
-(Add your screenshot here.) Automated proof: `checks/test_dvwa_vulnerabilities.py::test_sqli_low_returns_every_user`.
+(Add your screenshot here.) Automated proof: `tests/test_dvwa_vulnerabilities.py::test_sqli_low_returns_every_user`.
 
 ## Root cause
 (Write it in your own words after reading the Low-level source code in DVWA's "View Source" button.)

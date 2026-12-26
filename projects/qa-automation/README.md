@@ -30,8 +30,8 @@ docs/          test plan, test cases, bug template
 
 ## CI
 
-- GitHub: copy `ci-github/qa-playwright.yml` to `.github/workflows/` in the repo root.
-- GitLab: use `.gitlab-ci.yml` in this folder (move it to the repo root if needed).
+- GitHub: `.github/workflows/qa-playwright.yml` in the repo root runs the suite on every push.
+- GitLab: use `.gitlab-ci.yml` in this folder (move it to the repo root and adjust the paths).
 
 ## Add to your portfolio
 

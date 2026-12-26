@@ -4,21 +4,34 @@ Three hands-on projects that show how I test software and look for weaknesses.
 
 | Project | Focus | Tools |
 |---------|-------|-------|
-| [01-qa-automation](01-qa-automation) | Test plan, test cases, automated UI tests, CI | Playwright, TypeScript, GitHub Actions / GitLab CI |
-| [02-security-lab](02-security-lab) | Web vulnerability write-ups and evidence checks | DVWA (local Docker), pytest, OWASP ZAP |
-| [03-payment-gateway](03-payment-gateway) | Payment flow testing and webhook security | Midtrans sandbox, Node.js, Postman |
+| [QA Automation](projects/qa-automation) | Test plan, test cases, automated UI tests, CI | Playwright, TypeScript, GitHub Actions / GitLab CI |
+| [Security Lab](projects/security-lab) | Web vulnerability write-ups and evidence checks | DVWA (local Docker), pytest, OWASP ZAP |
+| [Payment Gateway Lab](projects/payment-gateway) | Payment flow testing and webhook security | Midtrans sandbox, Node.js, Postman |
+
+## Repository layout
+
+```
+.github/workflows/   CI: Playwright suite, manual ZAP scan
+dashboard/           static portfolio site (deployed from this folder)
+projects/
+  qa-automation/     Playwright suite, test plan and test cases
+  security-lab/      DVWA lab, pytest checks, write-ups
+  payment-gateway/   checkout app, API tests, Postman collection
+```
+
+Each project keeps its automated tests in `tests/`, its documents in `docs/`, and its setup steps in its own README.
 
 ## How the three connect
 
-- Project 1 is the QA core: plan, cases, automation, CI.
-- Project 2 is the security core: find, explain, fix, retest.
-- Project 3 joins both: a payment flow tested for function (methods, statuses) and for security (forged webhook, price tampering, replay).
+- QA Automation is the QA core: plan, cases, automation, CI.
+- Security Lab is the security core: find, explain, fix, retest.
+- Payment Gateway Lab joins both: a payment flow tested for function (methods, statuses) and for security (forged webhook, price tampering, replay).
 
 ## Status of each project (update as you finish)
 
-- [ ] 01: manual cases executed, 2 bug reports written, CI green, report screenshot added
-- [ ] 02: four write-ups finished with screenshots, one assembled report
-- [ ] 03: test matrix filled with sandbox results, one bug report, write-up on webhooks
+- [ ] QA Automation: manual cases executed, 2 bug reports written, CI green, report screenshot added
+- [ ] Security Lab: four write-ups finished with screenshots, one assembled report
+- [ ] Payment Gateway Lab: test matrix filled with sandbox results, one bug report, write-up on webhooks
 
 ## Ground rules
 

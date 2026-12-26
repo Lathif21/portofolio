@@ -6,7 +6,33 @@ window.PORTFOLIO = {
   location: "Surabaya, Indonesia",
   summary:
     "I test software and look for weaknesses in it. This dashboard collects three hands-on projects: UI test automation, a web security lab, and a payment-gateway test lab.",
-  contact: { email: "lathif.sihab95@gmail.com", github: "", linkedin: "" }, // add your URLs
+  contact: { email: "lathif.sihab95@gmail.com", github: "https://github.com/Lathif21", linkedin: "https://www.linkedin.com/in/lathifsihabd/" },
+  headline: "I break software on purpose, so your users never find the bug first.",
+  openTo: "Open to QA Engineer and Security roles",
+  years: "4+",
+  repoBase: "https://github.com/Lathif21/portofolio/tree/main/",
+  skills: [
+    { group: "Testing", items: ["Test planning and design", "Manual and exploratory testing", "Bug reporting", "API testing (Postman)", "BDD with Cucumber"] },
+    { group: "Automation", items: ["Playwright", "TypeScript", "Page Object Model", "GitLab CI", "GitHub Actions"] },
+    { group: "Security", items: ["OWASP Top 10", "SQL injection and XSS", "Webhook and payment security", "OWASP ZAP", "Docker lab setup"] },
+    { group: "Build", items: ["Node.js and Express", "Python and pytest", "SvelteKit", "Supabase", "Git"] },
+  ],
+  background: [
+    { role: "Head of Software Development Engineering", org: "DRP BuildLab", note: "Team of 2, 10+ projects: task assignment, delivery deadlines, end-to-end review" },
+    { role: "Software QA Engineer", org: "CAD-IT", note: "" },
+    { role: "Full Stack Developer (intern)", org: "Telkom Indonesia", note: "Aug 2022 to Jan 2023 · Jakarta" },
+    { role: "Software Engineer, Full Stack", org: "INKA", note: "Sep 2021 to Mar 2022" },
+    { role: "Bachelor degree", org: "BINUS University", note: "Graduated April 2025 · Jakarta" },
+  ],
+  terminal: [
+    "$ npm test   # 03-payment-gateway",
+    "✔ TC-05 settlement notification marks the order paid",
+    "✔ TC-10 wrong signature is rejected, order unchanged",
+    "✔ TC-12 amount in the notification must match the order",
+    "✔ TC-13 duplicate notification is applied once",
+    "✔ TC-14 a late settlement cannot revive an expired order",
+    "# tests 20   pass 20   fail 0",
+  ],
   projects: [
     {
       id: "qa",
@@ -14,7 +40,7 @@ window.PORTFOLIO = {
       subtitle: "SauceDemo web shop",
       status: "progress",
       stack: ["Playwright", "TypeScript", "Page Object Model", "GitHub Actions / GitLab CI"],
-      repo: "",
+      repo: "https://github.com/Lathif21/portofolio/tree/main/01-qa-automation",
       summary:
         "A test plan, manual test cases and an automated UI suite for the main shopping flow: login, cart and checkout.",
       metrics: [
@@ -27,6 +53,7 @@ window.PORTFOLIO = {
         "Negative cases covered: locked user, wrong password, empty required fields",
         "CI runs the suite on every push and keeps the HTML report",
       ],
+      proof: [], // add screenshots: { src: "img/qa-report.png", caption: "Playwright HTML report" }
       evidence: [
         { text: "Test plan and test cases written", done: true },
         { text: "Automated suite written (type-checked)", done: true },
@@ -51,7 +78,7 @@ window.PORTFOLIO = {
       subtitle: "DVWA, local Docker only",
       status: "progress",
       stack: ["DVWA", "Docker", "pytest", "OWASP ZAP"],
-      repo: "",
+      repo: "https://github.com/Lathif21/portofolio/tree/main/02-security-lab",
       summary:
         "Find, explain, fix and retest common web vulnerabilities in a deliberately vulnerable app that runs only on my own computer.",
       metrics: [
@@ -64,6 +91,7 @@ window.PORTFOLIO = {
         "Checks refuse to run against anything except localhost",
         "Write-up format: reproduce, root cause, impact, fix, retest",
       ],
+      proof: [],
       evidence: [
         { text: "Lab setup and checks written", done: true },
         { text: "SQL injection write-up finished with screenshots", done: false },
@@ -84,7 +112,7 @@ window.PORTFOLIO = {
       subtitle: "Midtrans sandbox checkout",
       status: "progress",
       stack: ["Node.js", "Express", "Midtrans sandbox", "Postman", "node:test"],
-      repo: "",
+      repo: "https://github.com/Lathif21/portofolio/tree/main/03-payment-gateway",
       summary:
         "A small checkout tested for function (payment methods, statuses) and for security (forged webhook, price tampering, replayed notifications).",
       metrics: [
@@ -97,6 +125,7 @@ window.PORTFOLIO = {
         "Price comes from the server, never from the browser",
         "Duplicate and out-of-order notifications are handled safely",
       ],
+      proof: [],
       evidence: [
         { text: "API and webhook tests passing (npm test)", done: true },
         { text: "Postman collection written", done: true },

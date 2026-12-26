@@ -13,7 +13,7 @@ One or two sentences a manager could understand.
 3.
 
 ## Evidence
-Screenshot of the request and the result. Name the test that proves it (`checks/...`).
+Screenshot of the request and the result. Name the test that proves it (`tests/...`).
 
 ## Root cause
 What the code does wrong (for example: user input is placed directly into an SQL string).

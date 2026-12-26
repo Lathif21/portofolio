@@ -8,7 +8,7 @@ testing a payment flow: order creation, payment methods, webhook handling and se
 ## What this project shows
 
 - **Test design:** a test matrix of payment methods x scenarios (`docs/test-matrix.md`)
-- **API testing:** 19 automated tests for orders and webhook rules (`npm test`) plus a Postman collection
+- **API testing:** 20 automated tests for orders and webhook rules (`npm test`) plus a Postman collection
 - **Security thinking:** forged webhook, price tampering, amount mismatch, replay (`docs/security-checks.md`)
 - **Bug reporting:** a reusable template (`docs/bug-report-template.md`)
 

@@ -14,7 +14,7 @@ Practice web security testing on a deliberately vulnerable app that runs **only 
 - Writing **clear write-ups**: reproduce, root cause, impact, fix, retest
 - **Automated checks** (pytest) that prove each weakness and its fix
 - A **report template** in a professional format
-- A **ZAP baseline scan** workflow for your own apps (this is the bridge to the QA portfolio)
+- A **ZAP baseline scan** workflow for your own apps (`.github/workflows/security-zap-baseline.yml`, manual run only). This is the bridge to the QA portfolio
 
 ## Start the lab
 
@@ -36,21 +36,21 @@ pytest
 ```
 
 The checks skip themselves if DVWA is not running and refuse to run against anything except localhost.
-If DVWA changes its page text in a new version, adjust the assertions in `checks/test_dvwa_vulnerabilities.py`.
+If DVWA changes its page text in a new version, adjust the assertions in `tests/test_dvwa_vulnerabilities.py`.
 
 ## Suggested order of work
 
 1. Do each challenge by hand first, then read the "View Source" button.
-2. Fill in the write-ups in `writeups/` with your own screenshots and wording.
+2. Fill in the write-ups in `docs/writeups/` with your own screenshots and wording.
 3. Repeat at the Impossible level and describe how the fix works.
-4. Assemble one report from `report/pentest-report-template.md`.
+4. Assemble one report from `docs/pentest-report-template.md`.
 5. Next step: an OWASP Juice Shop assessment, using the same report template.
 
 ## Layout
 
 ```
 docker-compose.yml   local DVWA + database
-checks/              pytest evidence checks
-writeups/            template and starter write-ups
-report/              report template
+tests/               pytest evidence checks
+docs/writeups/       template and starter write-ups
+docs/                pentest report template
 ```

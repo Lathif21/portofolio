@@ -1,5 +1,5 @@
 # Use this file instead of the GitHub workflow if your repo lives on GitLab
-# (place it at the repo root and adjust the paths if 01-qa-automation is a subfolder).
+# (move it to the repo root and run the script from projects/qa-automation).
 playwright:
   image: mcr.microsoft.com/playwright:v1.48.0-jammy
   stage: test
