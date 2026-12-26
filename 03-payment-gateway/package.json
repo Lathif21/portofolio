@@ -1,0 +1,19 @@
+{
+  "name": "payment-gateway-qa-lab",
+  "version": "1.0.0",
+  "description": "Small checkout app on the Midtrans sandbox, built to practise payment gateway testing (webhook, status handling, security checks).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "midtrans-client": "^1.4.2"
+  }
+}

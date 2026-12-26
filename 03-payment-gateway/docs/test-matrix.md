@@ -1,0 +1,51 @@
+# Test matrix: payment methods x scenarios
+
+Fill the "Result" column yourself while testing in the **Midtrans sandbox**.
+Use the sandbox simulator and the test credentials listed in the official Midtrans docs
+(search "Midtrans sandbox testing payment"). Never use real cards or production keys.
+
+Legend: P = pass, F = fail, B = blocked, - = not run
+
+## Part 1 - Payment methods (manual, through the Snap window)
+
+| ID | Method | Scenario | Expected app status | Result | Evidence |
+|----|--------|----------|---------------------|--------|----------|
+| M-01 | Credit card | Successful payment | paid | - | screenshot |
+| M-02 | Credit card | Card denied by bank | failed | - | screenshot |
+| M-03 | Credit card | 3-D Secure fails | failed | - | screenshot |
+| M-04 | Virtual account (bank transfer) | Pay via simulator | paid | - | screenshot |
+| M-05 | Virtual account | Not paid until expiry | expired | - | screenshot |
+| M-06 | E-wallet (QRIS / GoPay simulator) | Successful payment | paid | - | screenshot |
+| M-07 | E-wallet | User cancels | failed or pending | - | screenshot |
+| M-08 | Any | Close Snap window without paying | pending_payment | - | screenshot |
+
+## Part 2 - Order and notification rules (automated: `npm test`)
+
+| ID | Rule | Automated test |
+|----|------|----------------|
+| TC-01 | Order creation returns token and pending status | yes |
+| TC-02 | Price is taken from the server | yes |
+| TC-03 | Invalid product / quantity rejected | yes |
+| TC-04 | Gateway outage gives 502 | yes |
+| TC-05 | settlement -> paid | yes |
+| TC-06 | deny -> failed | yes |
+| TC-07 | expire -> expired | yes |
+| TC-08 | pending stays pending | yes |
+| TC-09 | capture + fraud challenge is not paid | yes |
+| TC-10 | Wrong signature rejected (403) | yes |
+| TC-11 | Signature from another key rejected | yes |
+| TC-12 | Amount mismatch rejected (409) | yes |
+| TC-13 | Duplicate notification applied once | yes |
+| TC-14 | Late settlement cannot revive expired order | yes |
+| TC-15 | Partial then full refund | yes |
+| TC-16 | Refund on unpaid order ignored | yes |
+| TC-17 | Unknown order 404 | yes |
+| TC-18 | Missing fields / bad JSON 400 | yes |
+| TC-19 | Unknown status 400 | yes |
+
+## Part 3 - Edge cases to try by hand
+
+- Double-click "Pay now" quickly. Do you get two orders? Is that acceptable?
+- Refresh the page during payment, then check the order status.
+- Change quantity to 0, 11, 1.5, -3 and text.
+- Stop the server, then send a notification from the sandbox dashboard. Does Midtrans retry?

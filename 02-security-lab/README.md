@@ -1,0 +1,56 @@
+# Security Lab: DVWA
+
+Practice web security testing on a deliberately vulnerable app that runs **only on your own computer**.
+
+> Legal and safety rules
+> - Run DVWA only in Docker on your own machine. `docker-compose.yml` binds it to `127.0.0.1`.
+> - Never put DVWA on a public server or a shared network.
+> - Never test systems you do not own or have written permission for.
+> - Do not publish employer or client material in your write-ups.
+
+## What this project shows
+
+- Finding and explaining common web vulnerabilities (SQL injection, XSS, command injection, CSRF)
+- Writing **clear write-ups**: reproduce, root cause, impact, fix, retest
+- **Automated checks** (pytest) that prove each weakness and its fix
+- A **report template** in a professional format
+- A **ZAP baseline scan** workflow for your own apps (this is the bridge to the QA portfolio)
+
+## Start the lab
+
+```
+docker compose up -d
+```
+
+1. Open http://127.0.0.1:4280/setup.php and click **Create / Reset Database**.
+2. Log in with the DVWA default login (`admin` and `password`, published in the DVWA docs).
+3. Open **DVWA Security** and set the level to **Low**.
+
+## Run the checks
+
+```
+python -m venv .venv
+.venv\Scripts\activate        # Windows (use: source .venv/bin/activate on Linux or Mac)
+pip install -r requirements.txt
+pytest
+```
+
+The checks skip themselves if DVWA is not running and refuse to run against anything except localhost.
+If DVWA changes its page text in a new version, adjust the assertions in `checks/test_dvwa_vulnerabilities.py`.
+
+## Suggested order of work
+
+1. Do each challenge by hand first, then read the "View Source" button.
+2. Fill in the write-ups in `writeups/` with your own screenshots and wording.
+3. Repeat at the Impossible level and describe how the fix works.
+4. Assemble one report from `report/pentest-report-template.md`.
+5. Next step: an OWASP Juice Shop assessment, using the same report template.
+
+## Layout
+
+```
+docker-compose.yml   local DVWA + database
+checks/              pytest evidence checks
+writeups/            template and starter write-ups
+report/              report template
+```

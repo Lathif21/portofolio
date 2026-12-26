@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout lab (Midtrans sandbox)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    label, select, input, button { display: block; width: 100%; margin-top: 12px; font-size: 16px; padding: 8px; box-sizing: border-box; }
+    #result { margin-top: 20px; padding: 12px; background: #f3f4f6; border-radius: 6px; white-space: pre-wrap; }
+    .note { color: #6b7280; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Checkout lab</h1>
+  <p class="note">Sandbox only. No real money is used.</p>
+
+  <label for="product">Product</label>
+  <select id="product"></select>
+
+  <label for="quantity">Quantity</label>
+  <input id="quantity" type="number" min="1" max="10" value="1">
+
+  <button id="pay">Pay now</button>
+  <div id="result" aria-live="polite">No order yet.</div>
+
+  <script>
+    const result = document.getElementById('result');
+    const show = (text) => { result.textContent = text; };
+
+    async function loadConfig() {
+      const cfg = await (await fetch('/api/config')).json();
+      const select = document.getElementById('product');
+      cfg.products.forEach((p) => {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = p.name + ' - Rp ' + p.price.toLocaleString('id-ID');
+        select.appendChild(option);
+      });
+      const script = document.createElement('script');
+      script.src = 'https://app.sandbox.midtrans.com/snap/snap.js';
+      script.setAttribute('data-client-key', cfg.clientKey);
+      document.body.appendChild(script);
+    }
+
+    async function showStatus(orderId, prefix) {
+      const order = await (await fetch('/api/orders/' + orderId)).json();
+      show(prefix + '\nOrder: ' + orderId + '\nApp status: ' + order.status);
+    }
+
+    document.getElementById('pay').addEventListener('click', async () => {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: document.getElementById('product').value,
+          quantity: Number(document.getElementById('quantity').value),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { show('Could not create the order: ' + data.error); return; }
+
+      show('Order ' + data.orderId + ' created. Opening payment window...');
+      window.snap.pay(data.snapToken, {
+        onSuccess: () => showStatus(data.orderId, 'Payment finished in the window.'),
+        onPending: () => showStatus(data.orderId, 'Waiting for payment.'),
+        onError: () => showStatus(data.orderId, 'Payment failed.'),
+        onClose: () => showStatus(data.orderId, 'Window closed.'),
+      });
+    });
+
+    loadConfig();
+  </script>
+</body>
+</html>
