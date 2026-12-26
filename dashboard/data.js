@@ -6,7 +6,7 @@ window.PORTFOLIO = {
   location: "Surabaya, Indonesia",
   summary:
     "QA engineer with 4+ years in software. I test web apps and APIs, write automated checks, and am building hands-on experience in security testing. The three projects here are practice labs I built and test myself.",
-  contact: { email: "lathif.sihab95@gmail.com", github: "https://github.com/Lathif21", linkedin: "https://www.linkedin.com/in/lathifsihabd/" },
+  contact: { docs: "https://github.com/Lathif21/portofolio/tree/main/docs", email: "lathif.sihab95@gmail.com", github: "https://github.com/Lathif21", linkedin: "https://www.linkedin.com/in/lathifsihabd/" },
   headline: "I break software on purpose, so your users never find the bug first.",
   openTo: "Open to QA engineer and security roles",
   years: "4+",
@@ -88,21 +88,24 @@ window.PORTFOLIO = {
       summary:
         "Find, explain, fix and retest common web vulnerabilities in a deliberately vulnerable app that runs only on my own computer.",
       metrics: [
-        { label: "Evidence checks", value: "5" },
-        { label: "Write-ups", value: "4 starters" },
+        { label: "Evidence checks", value: "6" },
+        { label: "Write-ups", value: "5 (analysis done)" },
         { label: "Findings reported", value: "0" },
       ],
       highlights: [
         "Each weakness is shown at Low level and shown blocked at Impossible level",
         "Checks refuse to run against anything except localhost",
+        "Every Impossible-level test first proves a normal request works, so it cannot pass by accident",
         "Write-up format: reproduce, root cause, impact, fix, retest",
       ],
       proof: [],
       evidence: [
         { text: "Lab setup and checks written", done: true },
+        { text: "Write-ups: technical analysis (root cause, impact, fix)", done: true },
         { text: "SQL injection write-up finished with screenshots", done: false },
         { text: "XSS write-up finished", done: false },
         { text: "Command injection write-up finished", done: false },
+        { text: "sqlmap and Burp write-up with real output", done: false },
         { text: "One assembled assessment report", done: false },
       ],
       cases: [
@@ -110,6 +113,7 @@ window.PORTFOLIO = {
         ["XSS (reflected)", "Script tag reflected unescaped", "A03 Injection"],
         ["Command injection", "Second command runs on the server", "A03 Injection"],
         ["CSRF", "State change without a token", "A01 Access Control"],
+        ["sqlmap and Burp", "Automated confirmation of the SQL injection", "A03 Injection"],
       ],
     },
     {

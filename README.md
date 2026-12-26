@@ -23,7 +23,13 @@ projects/
 
 Each project keeps its automated tests in `tests/`, its documents in `docs/`, and its setup steps in its own README.
 
-## How the three connect
+## Documentation
+
+- [Learning guide](docs/learning-guide.md): how each project works and why, with exercises
+- [Completion checklist](docs/completion-checklist.md): finish the open evidence items
+- [Interview notes](docs/interview-notes.md): explain the projects and answer common questions
+
+## How the projects connect
 
 - QA Automation is the QA core: plan, cases, automation, CI.
 - Security Lab is the security core: find, explain, fix, retest.

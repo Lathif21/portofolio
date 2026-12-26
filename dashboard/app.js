@@ -23,6 +23,7 @@
     var c = P.contact;
     var side = '<aside class="side"><h1>' + esc(P.name) + '</h1><p class="role">' + esc(P.role) + '<br>' + esc(P.location) + '</p><ul>' +
       '<li>' + ext(url(c.github), 'GitHub') + '</li><li>' + ext(url(c.linkedin), 'LinkedIn') + '</li>' +
+      (url(c.docs) ? '<li>' + ext(url(c.docs), 'Documentation') + '</li>' : '') +
       (c.email ? '<li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li>' : '') + '</ul>' +
       '<p class="open">' + esc(P.openTo) + '</p></aside>';
 
