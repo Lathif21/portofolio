@@ -5,7 +5,13 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["tests", "playwright.config.ts"]
+  "include": [
+    "tests",
+    "features",
+    "playwright.config.ts"
+  ]
 }

@@ -41,6 +41,11 @@ The tests use a fake Snap client, so they run offline.
    the sandbox **Payment Notification URL** to `https://<your-tunnel>/api/notifications`.
 5. Pay with the sandbox simulator and fill in `docs/test-matrix.md` with your results and screenshots.
 
+## Fake-gateway mode (for load tests)
+
+`npm run start:fake` starts the app with a simulated payment gateway, so no Midtrans account is needed
+and nothing is sent to Midtrans. It is used by `projects/performance-testing`.
+
 ## Postman
 
 Import `postman/payment-gateway.postman_collection.json`, set the `serverKey` collection variable

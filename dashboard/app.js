@@ -45,7 +45,7 @@
     }).join('') + '</dl></section>';
 
     m += '<section>' + lab('05', 'Background') + '<div class="bg">' + P.background.map(function (b) {
-      return '<div><b>' + esc(b.role) + '</b>, ' + esc(b.org) + (b.note ? '<span>' + esc(b.note) + '</span>' : '') + '</div>';
+      return '<div><b>' + esc(b.role) + '</b>, ' + esc(b.org) + '<span class="when">' + esc([b.dates, b.place].filter(Boolean).join(' · ')) + '</span>' + (b.note ? '<span>' + esc(b.note) + '</span>' : '') + '</div>';
     }).join('') + '</div></section>';
 
     m += '<section>' + lab('06', 'Contact') + '<p class="lead">Email <a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>, or find me on ' +

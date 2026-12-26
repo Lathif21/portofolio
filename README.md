@@ -1,12 +1,13 @@
 # Lathif Sihab Dewantoro: QA and Security Portfolio
 
-Three hands-on projects that show how I test software and look for weaknesses.
+Four hands-on projects that show how I test software and look for weaknesses.
 
 | Project | Focus | Tools |
 |---------|-------|-------|
 | [QA Automation](projects/qa-automation) | Test plan, test cases, automated UI tests, CI | Playwright, TypeScript, GitHub Actions / GitLab CI |
 | [Security Lab](projects/security-lab) | Web vulnerability write-ups and evidence checks | DVWA (local Docker), pytest, OWASP ZAP |
 | [Payment Gateway Lab](projects/payment-gateway) | Payment flow testing and webhook security | Midtrans sandbox, Node.js, Postman |
+| [Performance Testing](projects/performance-testing) | Load and stress testing with pass or fail thresholds | JMeter, Node.js |
 
 ## Repository layout
 
@@ -17,6 +18,7 @@ projects/
   qa-automation/     Playwright suite, test plan and test cases
   security-lab/      DVWA lab, pytest checks, write-ups
   payment-gateway/   checkout app, API tests, Postman collection
+  performance-testing/ JMeter plan, load script, results template
 ```
 
 Each project keeps its automated tests in `tests/`, its documents in `docs/`, and its setup steps in its own README.
