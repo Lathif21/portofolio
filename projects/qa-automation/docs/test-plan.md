@@ -1,6 +1,6 @@
 # Test plan: SauceDemo web shop
 
-**Author:** Lathif Sihab Dewantoro   **Version:** 1.0   **Date:** (fill in)
+**Author:** Lathif Sihab Dewantoro   **Version:** 1.0   **Date:** 2026-12-27
 
 ## 1. Purpose
 Check that the main shopping flow of https://www.saucedemo.com works: login, browsing, cart and checkout.
@@ -34,3 +34,8 @@ Password: `secret_sauce`.
 
 ## 7. Deliverables
 Test plan, test cases with results, bug reports, automated suite, CI report.
+
+## 8. Result of the 2026-12-27 run
+32 cases executed: 26 passed, 6 failed. Details are in `docs/test-cases.md` and `docs/bugs/`.
+
+The exit criteria are **not met**: three major bugs are open (BUG-001, BUG-002, BUG-005). BUG-001 and BUG-005 affect only `problem_user`, which is broken on purpose. BUG-002 (an empty cart can be ordered) affects the standard user and would block a real release.

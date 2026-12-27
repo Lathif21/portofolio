@@ -1,14 +1,16 @@
 # QA Automation: SauceDemo
 
+[![Playwright tests](https://github.com/Lathif21/portofolio/actions/workflows/qa-playwright.yml/badge.svg)](https://github.com/Lathif21/portofolio/actions/workflows/qa-playwright.yml)
+
 Manual test design plus an automated UI suite for the SauceDemo practice shop.
 
 ## What this project shows
 
 - A written **test plan** and **test cases** (`docs/`)
-- **Playwright + TypeScript** tests using the Page Object pattern (13 tests: login, cart, checkout)
+- **Playwright + TypeScript** tests using the Page Object pattern (31 tests: login, cart with negative and edge cases, checkout, end to end)
 - **CI** that runs the suite on every push and keeps the HTML report
 - **BDD scenarios** in Cucumber / Gherkin on top of the same page objects
-- A **bug report** template for the issues you find (try `problem_user`)
+- Five **bug reports** with steps, evidence and suggested severity (`docs/bugs/`)
 
 ## Run it
 
@@ -46,9 +48,25 @@ docs/          test plan, test cases, bug template
 - GitHub: `.github/workflows/qa-playwright.yml` in the repo root runs the suite on every push.
 - GitLab: use `.gitlab-ci.yml` in this folder (move it to the repo root and adjust the paths).
 
-## Add to your portfolio
+## Results (2026-12-27)
 
-1. Run the manual cases, fill in Actual and Status, add screenshots.
-2. Write 2 or 3 real bug reports (for example from `problem_user`).
-3. Add the green CI badge and a screenshot of the HTML report to this README.
-4. Optional next step: add a mobile or API layer.
+32 test cases: 26 passed, 6 failed. Full table: [docs/test-cases.md](docs/test-cases.md).
+
+| Bug | Summary | Severity |
+|-----|---------|----------|
+| [BUG-001](docs/bugs/BUG-001.md) | `problem_user` sees the same photo on every product | Major |
+| [BUG-002](docs/bugs/BUG-002.md) | An order can be completed with an empty cart | Major |
+| [BUG-003](docs/bugs/BUG-003.md) | A product that does not exist can be added to the cart | Minor |
+| [BUG-004](docs/bugs/BUG-004.md) | Access error is technical, cut off and returns after login | Minor |
+| [BUG-005](docs/bugs/BUG-005.md) | Sorting does nothing for `problem_user` | Major |
+
+Three tests (TC-L06, TC-C07, TC-C08) cover known bugs. They check the correct behaviour and are marked with `test.fail()`, so the suite stays green now and alerts when a bug is fixed.
+
+![Playwright HTML report](../../dashboard/img/qa-report.png)
+
+![Cucumber report](../../dashboard/img/qa-bdd.png)
+
+## Next steps
+
+- Add TC-X01 to TC-X03 to the automated suite.
+- Run the suite in Firefox and WebKit.

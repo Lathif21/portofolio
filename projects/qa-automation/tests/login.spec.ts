@@ -40,4 +40,29 @@ test.describe('Login', () => {
     await login.login('standard_user', '');
     await login.expectError('Password is required');
   });
+
+  // test.fail() = known bug in SauceDemo (docs/bugs/BUG-004.md). The test asserts the
+  // CORRECT behaviour, so it will be reported once every part of the bug is fixed.
+  test('TC-L06 access error is friendly, fits its box and is gone after login', async ({ page }) => {
+    const login = new LoginPage(page);
+    const inventory = new InventoryPage(page);
+    await login.open();
+    await login.login('standard_user', PASSWORD);
+    await inventory.expectLoaded();
+    await inventory.openSpinnerCatalog();
+    await inventory.logout();
+    await login.expectLoaded();
+    await page.goBack();
+    await login.expectError('logged in');
+
+    // Marked here, not at the top, so a failure in the steps above is still a real failure.
+    test.fail(true, 'Known bug BUG-004: technical, cut-off error that returns after login');
+    await login.expectFriendlyError();
+    await login.expectErrorFitsBox();
+
+    await login.login('standard_user', PASSWORD);
+    await inventory.expectLoaded();
+    await page.goBack();
+    await login.expectNoError();
+  });
 });

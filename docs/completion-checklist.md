@@ -26,11 +26,11 @@ npx playwright install chromium
 npm test
 npm run report
 ```
-- [ ] Screenshot of the HTML report: `dashboard/img/qa-report.png`
-- [ ] If a test fails, find out why. A site change means fixing the locator in a page object. Write down what you found.
-- [ ] `npm run test:bdd` passes. Screenshot `cucumber-report/index.html`: `dashboard/img/qa-bdd.png`
-- [ ] Run the 18 manual cases in `docs/test-cases.md`. Fill in Actual and Status.
-- [ ] Log in as `problem_user` and write **2 or more real bug reports** (`docs/bug-report-template.md`). Save them in `projects/qa-automation/docs/bugs/BUG-001.md` and so on.
+- [x] Screenshot of the HTML report: `dashboard/img/qa-report.png`
+- [x] If a test fails, find out why. A site change means fixing the locator in a page object. Write down what you found.
+- [x] `npm run test:bdd` passes. Screenshot `cucumber-report/index.html`: `dashboard/img/qa-bdd.png`
+- [x] Run the 32 cases in `docs/test-cases.md`. Fill in Actual and Status.
+- [x] Log in as `problem_user` and write **2 or more real bug reports** (`docs/bug-report-template.md`). Save them in `projects/qa-automation/docs/bugs/BUG-001.md` and so on.
 - [ ] Push, open the **Actions** tab on GitHub, and confirm the workflow is green. Add the badge to the QA README:
   `![QA tests](https://github.com/Lathif21/portofolio/actions/workflows/qa-playwright.yml/badge.svg)`
 
@@ -98,7 +98,7 @@ node scripts/load-test.js --users 200 --duration 120
 1. Put the images in `dashboard/img/`.
 2. In `dashboard/data.js`, add them to each project's `proof` list:
    ```js
-   proof: [{ src: "img/qa-report.png", caption: "Playwright HTML report, 13 tests" }],
+   proof: [{ src: "img/qa-report.png", caption: "Playwright HTML report, 31 tests" }],
    ```
 3. Set the finished items to `done: true`, and move a project's `status` to `"done"` when all its items are ticked.
 4. `git add . && git commit -m "Add evidence" && git push`

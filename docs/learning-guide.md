@@ -34,7 +34,7 @@ Automated browser tests for https://www.saucedemo.com, a public site made for pr
 
 **Flaky tests.** A test that sometimes passes and sometimes fails with no code change. Causes: waiting for time instead of a condition, shared test data, and unstable environments. The config sets one retry in CI and records a trace on the first retry so you can see what happened.
 
-**Test pyramid.** Many fast unit tests, fewer API tests, few UI tests. UI tests are slow and fragile, so keep them for the main user journeys. That is why this suite has 13 tests and not 130.
+**Test pyramid.** Many fast unit tests, fewer API tests, few UI tests. UI tests are slow and fragile, so keep them for the main user journeys. That is why this suite has 31 tests and not 130.
 
 **BDD with Cucumber.** Scenarios are written in plain language (`features/*.feature`) using Given / When / Then. A step definition (`features/steps/shop.steps.ts`) connects each sentence to code. The benefit is shared understanding between testers, developers and business people. The cost is an extra layer to maintain, so use it where the business actually reads the scenarios.
 
