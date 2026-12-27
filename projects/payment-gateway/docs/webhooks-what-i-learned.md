@@ -20,6 +20,8 @@ The result must be the same as if it arrived once. This is called idempotency. A
 ## 4. Messages can arrive late
 The app has a list of allowed status changes, so an expired order cannot become paid (TC-14). The list needs care in both directions. Mine was too strict: it ignored a cancellation after a card payment, and the order stayed paid ([BUG-004](bugs/BUG-004.md)).
 
+**One order can have several attempts.** In the sandbox, a card was denied and a second card was accepted in the same window. The app ignored the second message, so the customer had paid but the order stayed failed ([BUG-005](bugs/BUG-005.md)). Each attempt has its own `transaction_id`, and the app now uses it to tell a new attempt from a late message.
+
 ## 5. The status code decides what happens next
 | My server answers | Midtrans |
 |---|---|

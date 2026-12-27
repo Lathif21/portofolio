@@ -258,4 +258,39 @@ test('payment gateway checkout lab', async (t) => {
     await post(baseUrl, '/api/notifications', notification(order, { transaction_status: 'capture' }));
     assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'failed');
   });
+
+  await t.test('TC-23 a retry after a denied card marks the order paid (BUG-005)', async () => {
+    const order = await newOrder(baseUrl);
+    const denied = notification(order, { transaction_status: 'deny', transaction_id: 'attempt-1' });
+    const paid = notification(order, { transaction_status: 'capture', transaction_id: 'attempt-2' });
+    await post(baseUrl, '/api/notifications', denied);
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'failed');
+    await post(baseUrl, '/api/notifications', paid);
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'paid');
+  });
+
+  await t.test('TC-24 a late deny from an earlier attempt does not undo a payment (BUG-005)', async () => {
+    const order = await newOrder(baseUrl);
+    const paid = notification(order, { transaction_status: 'capture', transaction_id: 'attempt-2' });
+    const lateDeny = notification(order, { transaction_status: 'deny', transaction_id: 'attempt-1' });
+    await post(baseUrl, '/api/notifications', paid);
+    const r = await post(baseUrl, '/api/notifications', lateDeny);
+    assert.equal(r.body.ignored, true);
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'paid');
+
+    // Cancelling the attempt that paid still counts, and that attempt cannot come back.
+    await post(baseUrl, '/api/notifications', { ...paid, transaction_status: 'cancel' });
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'failed');
+    await post(baseUrl, '/api/notifications', paid);
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'failed');
+  });
+
+  await t.test('TC-25 card payments ask for 3-D Secure (BUG-006)', async (t2) => {
+    let sent;
+    const spy = { createTransaction: async (params) => { sent = params; return { token: 't', redirect_url: 'u' }; } };
+    const server = await startServer(spy);
+    t2.after(server.close);
+    await newOrder(server.baseUrl);
+    assert.deepEqual(sent.credit_card, { secure: true });
+  });
 });

@@ -65,6 +65,7 @@ function createApp({
         item_details: [
           { id: product.id, price: product.price, quantity, name: product.name },
         ],
+        credit_card: { secure: true }, // ask for 3-D Secure on card payments
       });
       return res.status(201).json({
         orderId: order.orderId,
@@ -117,13 +118,13 @@ function createApp({
     if (next === order.status) {
       return res.status(200).json({ status: order.status, duplicate: true });
     }
-    if (!canTransition(order.status, next)) {
+    if (!canTransition(order.status, next) || !store.attemptAllows(order, next, n.transaction_id)) {
       return res
         .status(200)
         .json({ status: order.status, ignored: true, reason: 'transition_not_allowed' });
     }
 
-    store.setStatus(order, next);
+    store.setStatus(order, next, n.transaction_id);
     return res.status(200).json({ status: order.status });
   });
 

@@ -12,14 +12,16 @@ const ORDER = {
 
 // Which status may follow which. Anything else is ignored, so a late or
 // repeated notification cannot move an order backwards (for example an
-// expired order must never become paid).
+// expired order must never become paid). OrderStore.attemptAllows adds a
+// second rule for orders with several payment attempts.
 const ALLOWED = {
   [ORDER.PENDING]: [ORDER.PAID, ORDER.FAILED, ORDER.EXPIRED],
   // A paid order can still fail: a captured card payment can be cancelled before
   // settlement, and Midtrans documents rare reversals (settlement -> deny).
   [ORDER.PAID]: [ORDER.FAILED, ORDER.PARTIALLY_REFUNDED, ORDER.REFUNDED],
   [ORDER.PARTIALLY_REFUNDED]: [ORDER.REFUNDED],
-  [ORDER.FAILED]: [],
+  // The customer can try again in the same payment window after a denied card.
+  [ORDER.FAILED]: [ORDER.PAID],
   [ORDER.EXPIRED]: [],
   [ORDER.REFUNDED]: [],
 };

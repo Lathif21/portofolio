@@ -8,9 +8,9 @@ testing a payment flow: order creation, payment methods, webhook handling and se
 ## What this project shows
 
 - **Test design:** a test matrix of payment methods x scenarios (`docs/test-matrix.md`)
-- **API testing:** 22 automated tests for orders and webhook rules (`npm test`) plus a Postman collection
+- **API testing:** 25 automated tests for orders and webhook rules (`npm test`) plus a Postman collection
 - **Security thinking:** forged webhook, price tampering, amount mismatch, replay (`docs/security-checks.md`)
-- **Bug reporting:** four bugs found, fixed and retested (`docs/bugs/`)
+- **Bug reporting:** six bugs found, fixed and retested (`docs/bugs/`)
 - **Write-up:** [what I learned about webhooks](docs/webhooks-what-i-learned.md)
 
 ## How the flow works
@@ -57,8 +57,9 @@ In fake-gateway mode, use `SB-Mid-server-local-load-test` instead.
 
 ## Results (2026-12-27)
 
-22 automated tests and all 7 Postman checks pass. The Postman run used fake-gateway mode.
-The payment methods in `docs/test-matrix.md` still have to be tested in the Midtrans sandbox.
+- **Midtrans sandbox:** all 8 payment cases pass (card, virtual account, QRIS). See [sandbox results](docs/sandbox-results.md).
+- **Automated tests:** all 25 pass.
+- **Postman:** all 7 checks pass, in fake-gateway mode.
 
 | Bug | Summary | Severity | Status |
 |-----|---------|----------|--------|
@@ -66,6 +67,8 @@ The payment methods in `docs/test-matrix.md` still have to be tested in the Midt
 | [BUG-002](docs/bugs/BUG-002.md) | Double-clicking "Pay now" creates two orders | Major | Fixed |
 | [BUG-003](docs/bugs/BUG-003.md) | Orders created for products that do not exist | Minor | Fixed |
 | [BUG-004](docs/bugs/BUG-004.md) | Order stays paid after the card payment is cancelled | Major | Fixed |
+| [BUG-005](docs/bugs/BUG-005.md) | Order stays failed when the customer pays after a declined card | Critical | Fixed |
+| [BUG-006](docs/bugs/BUG-006.md) | Card payments go through without 3-D Secure | Major | Fixed |
 
 ## Project layout
 

@@ -15,6 +15,8 @@ const PRODUCTS = {
 class OrderStore {
   constructor() {
     this.orders = new Map();
+    // orderId -> { paidBy, ended }: which Midtrans transaction paid, and which ones failed.
+    this.attempts = new Map();
   }
 
   create(product, quantity) {
@@ -29,6 +31,7 @@ class OrderStore {
       history: [{ status: ORDER.PENDING, at: new Date().toISOString() }],
     };
     this.orders.set(orderId, order);
+    this.attempts.set(orderId, { paidBy: undefined, ended: new Set() });
     return order;
   }
 
@@ -36,7 +39,22 @@ class OrderStore {
     return this.orders.get(orderId);
   }
 
-  setStatus(order, status) {
+  // One order can have several attempts, each with its own transaction_id.
+  // - failed -> paid: only a new attempt counts, not a late copy of one that ended.
+  // - paid -> failed: only the attempt that paid can undo the payment.
+  attemptAllows(order, next, transactionId) {
+    const { paidBy, ended } = this.attempts.get(order.orderId);
+    if (order.status === ORDER.FAILED && next === ORDER.PAID) {
+      return Boolean(transactionId) && !ended.has(transactionId);
+    }
+    if (order.status === ORDER.PAID && next === ORDER.FAILED) return transactionId === paidBy;
+    return true;
+  }
+
+  setStatus(order, status, transactionId) {
+    const attempt = this.attempts.get(order.orderId);
+    if (status === ORDER.PAID) attempt.paidBy = transactionId;
+    if (status === ORDER.FAILED) attempt.ended.add(transactionId);
     order.status = status;
     order.history.push({ status, at: new Date().toISOString() });
   }

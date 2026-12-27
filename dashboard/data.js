@@ -34,7 +34,7 @@ window.PORTFOLIO = {
     "✔ TC-12 amount in the notification must match the order",
     "✔ TC-13 duplicate notification is accepted once and not applied twice",
     "✔ TC-14 a late settlement cannot revive an expired order",
-    "# tests 23   pass 23   fail 0",
+    "# tests 26   pass 26   fail 0",
   ],
   projects: [
     {
@@ -139,25 +139,29 @@ window.PORTFOLIO = {
       summary:
         "A small checkout tested for function (payment methods, statuses) and for security (forged webhook, price tampering, replayed notifications).",
       metrics: [
-        { label: "Automated tests", value: "22 passing" },
+        { label: "Automated tests", value: "25 passing" },
         { label: "Security checks", value: "7" },
-        { label: "Bugs found and fixed", value: "4" },
+        { label: "Sandbox payment cases", value: "8 of 8 pass" },
+        { label: "Bugs found and fixed", value: "6" },
       ],
       highlights: [
         "Webhook signature verified (SHA-512) with a timing-safe comparison",
         "Price comes from the server, never from the browser",
         "Duplicate and out-of-order notifications are handled safely",
-        "Found that genuine payments would be rejected after a Midtrans key change (BUG-001), then fixed and retested it",
+        "Found in the sandbox that a customer who paid after a declined card still had a failed order (BUG-005), then fixed and retested it",
+        "Found that genuine payments would be rejected after a Midtrans key change (BUG-001)",
       ],
       proof: [
-        { src: "img/payment-tests.png", caption: "npm test: 22 tests passing" },
+        { src: "img/payment-sandbox.png", caption: "Card payment in the Midtrans sandbox" },
+        { src: "img/payment-bug-005.png", caption: "BUG-005 before the fix: payment finished, order failed" },
+        { src: "img/payment-tests.png", caption: "npm test: 25 tests passing" },
         { src: "img/payment-postman.png", caption: "Postman collection: 7 of 7 checks passing (simulated gateway)" },
       ],
       evidence: [
         { text: "API and webhook tests passing (npm test)", done: true },
         { text: "Postman collection passing against the local app", done: true },
-        { text: "Sandbox payment methods tested, screenshots added", done: false },
-        { text: "Four bug reports, each fixed and retested", done: true },
+        { text: "Sandbox payment methods tested, screenshots added", done: true },
+        { text: "Six bug reports, each fixed and retested", done: true },
         { text: "Write-up: what I learned about webhooks", done: false },
       ],
       cases: [
@@ -167,7 +171,7 @@ window.PORTFOLIO = {
         ["S-04", "Duplicate webhook applied once", "Automated"],
         ["S-05", "Late settlement cannot revive expired order", "Automated"],
         ["TC-15", "Partial then full refund", "Automated"],
-        ["M-01…08", "Card, virtual account, e-wallet in sandbox", "Manual"],
+        ["M-01…08", "Card, virtual account and QRIS in the sandbox", "Sandbox"],
       ],
     },
     {
