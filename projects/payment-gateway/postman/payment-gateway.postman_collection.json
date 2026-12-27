@@ -9,8 +9,8 @@
       "value": "http://localhost:3000"
     },
     {
-      "key": "serverKey",
-      "value": "PASTE-YOUR-SANDBOX-SERVER-KEY-HERE"
+      "key": "signatureKey",
+      "value": "PASTE-YOUR-SANDBOX-SIGNATURE-SECRET-KEY-HERE"
     },
     {
       "key": "orderId",
@@ -140,10 +140,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const body = JSON.parse(pm.request.body.raw);",
-              "const key = pm.collectionVariables.get('serverKey');",
+              "const body = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "const key = pm.variables.get('signatureKey');",
               "const text = body.order_id + body.status_code + body.gross_amount + key;",
-              "body.signature_key = CryptoJS.SHA512(text).toString();",
+              "body.signature_key = require('crypto-js').SHA512(text).toString();",
               "pm.request.body.raw = JSON.stringify(body, null, 2);"
             ]
           }
@@ -190,10 +190,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const body = JSON.parse(pm.request.body.raw);",
-              "const key = pm.collectionVariables.get('serverKey');",
+              "const body = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "const key = pm.variables.get('signatureKey');",
               "const text = body.order_id + body.status_code + body.gross_amount + key;",
-              "body.signature_key = CryptoJS.SHA512(text).toString();",
+              "body.signature_key = require('crypto-js').SHA512(text).toString();",
               "pm.request.body.raw = JSON.stringify(body, null, 2);"
             ]
           }
@@ -240,10 +240,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const body = JSON.parse(pm.request.body.raw);",
-              "const key = pm.collectionVariables.get('serverKey');",
+              "const body = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "const key = pm.variables.get('signatureKey');",
               "const text = body.order_id + body.status_code + body.gross_amount + key;",
-              "body.signature_key = CryptoJS.SHA512(text).toString();",
+              "body.signature_key = require('crypto-js').SHA512(text).toString();",
               "pm.request.body.raw = JSON.stringify(body, null, 2);"
             ]
           }

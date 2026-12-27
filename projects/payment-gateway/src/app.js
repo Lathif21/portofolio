@@ -8,13 +8,14 @@ const { mapStatus, canTransition } = require('./status');
 
 /**
  * Midtrans signs every notification with
- *   SHA512(order_id + status_code + gross_amount + ServerKey)
+ *   SHA512(order_id + status_code + gross_amount + SignatureSecretKey)
  * The same formula is used here to verify incoming notifications.
+ * Before 28 October 2026 the Server Key was used instead of a separate key.
  */
-function signatureFor({ order_id, status_code, gross_amount }, serverKey) {
+function signatureFor({ order_id, status_code, gross_amount }, signatureKey) {
   return crypto
     .createHash('sha512')
-    .update(`${order_id}${status_code}${gross_amount}${serverKey}`)
+    .update(`${order_id}${status_code}${gross_amount}${signatureKey}`)
     .digest('hex');
 }
 
@@ -27,8 +28,16 @@ function safeEqual(a, b) {
 /**
  * Build the Express app. Dependencies are passed in so the tests can use a
  * fake Snap client and never need network access or real keys.
+ * On older accounts the signature key has the same value as the server key,
+ * so signatureKey falls back to serverKey.
  */
-function createApp({ serverKey, clientKey = '', snap, store = new OrderStore() }) {
+function createApp({
+  serverKey,
+  signatureKey = serverKey,
+  clientKey = '',
+  snap,
+  store = new OrderStore(),
+}) {
   const app = express();
   app.use(express.json());
   app.use(express.static(path.join(__dirname, '..', 'public')));
@@ -40,7 +49,8 @@ function createApp({ serverKey, clientKey = '', snap, store = new OrderStore() }
   // Create an order and ask the gateway for a Snap payment token.
   app.post('/api/orders', async (req, res) => {
     const { productId, quantity } = req.body || {};
-    const product = PRODUCTS[productId];
+    // Own keys only: PRODUCTS['constructor'] would find a built-in function.
+    const product = Object.hasOwn(PRODUCTS, productId) ? PRODUCTS[productId] : null;
     if (!product) {
       return res.status(400).json({ error: 'unknown_product' });
     }
@@ -90,7 +100,7 @@ function createApp({ serverKey, clientKey = '', snap, store = new OrderStore() }
       return res.status(400).json({ error: 'missing_fields' });
     }
 
-    if (!safeEqual(signatureFor(n, serverKey), n.signature_key)) {
+    if (!safeEqual(signatureFor(n, signatureKey), n.signature_key)) {
       return res.status(403).json({ error: 'invalid_signature' });
     }
 

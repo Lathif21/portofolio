@@ -32,9 +32,9 @@ window.PORTFOLIO = {
     "✔ TC-05 settlement notification marks the order paid",
     "✔ TC-10 wrong signature is rejected, order unchanged",
     "✔ TC-12 amount in the notification must match the order",
-    "✔ TC-13 duplicate notification is applied once",
+    "✔ TC-13 duplicate notification is accepted once and not applied twice",
     "✔ TC-14 a late settlement cannot revive an expired order",
-    "# tests 20   pass 20   fail 0",
+    "# tests 23   pass 23   fail 0",
   ],
   projects: [
     {
@@ -139,21 +139,25 @@ window.PORTFOLIO = {
       summary:
         "A small checkout tested for function (payment methods, statuses) and for security (forged webhook, price tampering, replayed notifications).",
       metrics: [
-        { label: "Automated tests", value: "20 passing" },
+        { label: "Automated tests", value: "22 passing" },
         { label: "Security checks", value: "7" },
-        { label: "Methods in matrix", value: "8" },
+        { label: "Bugs found and fixed", value: "4" },
       ],
       highlights: [
         "Webhook signature verified (SHA-512) with a timing-safe comparison",
         "Price comes from the server, never from the browser",
         "Duplicate and out-of-order notifications are handled safely",
+        "Found that genuine payments would be rejected after a Midtrans key change (BUG-001), then fixed and retested it",
       ],
-      proof: [],
+      proof: [
+        { src: "img/payment-tests.png", caption: "npm test: 22 tests passing" },
+        { src: "img/payment-postman.png", caption: "Postman collection: 7 of 7 checks passing (simulated gateway)" },
+      ],
       evidence: [
         { text: "API and webhook tests passing (npm test)", done: true },
-        { text: "Postman collection written", done: true },
+        { text: "Postman collection passing against the local app", done: true },
         { text: "Sandbox payment methods tested, screenshots added", done: false },
-        { text: "One real bug report", done: false },
+        { text: "Four bug reports, each fixed and retested", done: true },
         { text: "Write-up: what I learned about webhooks", done: false },
       ],
       cases: [

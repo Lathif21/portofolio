@@ -42,10 +42,14 @@ Legend: P = pass, F = fail, B = blocked, - = not run
 | TC-17 | Unknown order 404 | yes |
 | TC-18 | Missing fields / bad JSON 400 | yes |
 | TC-19 | Unknown status 400 | yes |
+| TC-20 | Webhook verified with the Signature Secret Key ([BUG-001](bugs/BUG-001.md)) | yes |
+| TC-21 | Built-in object names rejected as products ([BUG-003](bugs/BUG-003.md)) | yes |
+| TC-22 | Cancelled card payment is no longer paid ([BUG-004](bugs/BUG-004.md)) | yes |
 
 ## Part 3 - Edge cases to try by hand
 
-- Double-click "Pay now" quickly. Do you get two orders? Is that acceptable?
+- Double-click "Pay now" quickly. **Done 2026-12-27:** it created two orders. Fixed and retested ([BUG-002](bugs/BUG-002.md)).
 - Refresh the page during payment, then check the order status.
-- Change quantity to 0, 11, 1.5, -3 and text.
+- Change quantity to 0, 11, 1.5, -3 and text. **Done 2026-12-27 through the API:** all rejected with 400.
+- Pay with a card that is denied, then try a good card in the same window. Does the order become paid?
 - Stop the server, then send a notification from the sandbox dashboard. Does Midtrans retry?

@@ -18,8 +18,8 @@ const fakeSnap = {
   },
 };
 
-async function startServer(snap = fakeSnap) {
-  const app = createApp({ serverKey: SERVER_KEY, clientKey: 'SB-Mid-client-test', snap });
+async function startServer(snap = fakeSnap, options = {}) {
+  const app = createApp({ serverKey: SERVER_KEY, clientKey: 'SB-Mid-client-test', snap, ...options });
   const server = await new Promise((resolve) => {
     const s = app.listen(0, () => resolve(s));
   });
@@ -222,5 +222,40 @@ test('payment gateway checkout lab', async (t) => {
     const order = await newOrder(baseUrl);
     const r = await post(baseUrl, '/api/notifications', notification(order, { transaction_status: 'teleport' }));
     assert.equal(r.status, 400);
+  });
+
+  await t.test('TC-20 webhooks are verified with the Signature Secret Key, not the server key (BUG-001)', async (t2) => {
+    const signatureKey = 'separate-signature-secret-key';
+    const separate = await startServer(fakeSnap, { signatureKey });
+    t2.after(separate.close);
+    const order = await newOrder(separate.baseUrl);
+
+    const oldKey = await post(separate.baseUrl, '/api/notifications', notification(order));
+    assert.equal(oldKey.status, 403);
+
+    const n = notification(order);
+    n.signature_key = signatureFor(n, signatureKey);
+    const r = await post(separate.baseUrl, '/api/notifications', n);
+    assert.equal(r.status, 200);
+    assert.equal((await getOrder(separate.baseUrl, order.orderId)).body.status, 'paid');
+  });
+
+  await t.test('TC-21 built-in object names are not accepted as products (BUG-003)', async () => {
+    for (const productId of ['constructor', 'toString', '__proto__']) {
+      const r = await post(baseUrl, '/api/orders', { productId, quantity: 1 });
+      assert.equal(r.status, 400, productId);
+      assert.equal(r.body.error, 'unknown_product');
+    }
+  });
+
+  await t.test('TC-22 a captured payment that is cancelled is no longer paid (BUG-004)', async () => {
+    const order = await newOrder(baseUrl);
+    await post(baseUrl, '/api/notifications', notification(order, { transaction_status: 'capture' }));
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'paid');
+    await post(baseUrl, '/api/notifications', notification(order, { transaction_status: 'cancel' }));
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'failed');
+    // A late copy of the first notification must not bring the payment back.
+    await post(baseUrl, '/api/notifications', notification(order, { transaction_status: 'capture' }));
+    assert.equal((await getOrder(baseUrl, order.orderId)).body.status, 'failed');
   });
 });

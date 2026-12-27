@@ -48,7 +48,24 @@
       show(prefix + '\nOrder: ' + orderId + '\nApp status: ' + order.status);
     }
 
-    document.getElementById('pay').addEventListener('click', async () => {
+    const payButton = document.getElementById('pay');
+
+    // One order per click: the button stays disabled until this attempt ends.
+    payButton.addEventListener('click', async () => {
+      payButton.disabled = true;
+      try {
+        await startPayment();
+      } catch (err) {
+        show('Could not open the payment window. Check your connection and try again.');
+        payButton.disabled = false;
+      }
+    });
+
+    async function startPayment() {
+      const finish = (orderId, text) => {
+        payButton.disabled = false;
+        return showStatus(orderId, text);
+      };
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -58,16 +75,16 @@
         }),
       });
       const data = await res.json();
-      if (!res.ok) { show('Could not create the order: ' + data.error); return; }
+      if (!res.ok) { show('Could not create the order: ' + data.error); payButton.disabled = false; return; }
 
       show('Order ' + data.orderId + ' created. Opening payment window...');
       window.snap.pay(data.snapToken, {
-        onSuccess: () => showStatus(data.orderId, 'Payment finished in the window.'),
-        onPending: () => showStatus(data.orderId, 'Waiting for payment.'),
-        onError: () => showStatus(data.orderId, 'Payment failed.'),
-        onClose: () => showStatus(data.orderId, 'Window closed.'),
+        onSuccess: () => finish(data.orderId, 'Payment finished in the window.'),
+        onPending: () => finish(data.orderId, 'Waiting for payment.'),
+        onError: () => finish(data.orderId, 'Payment failed.'),
+        onClose: () => finish(data.orderId, 'Window closed.'),
       });
-    });
+    }
 
     loadConfig();
   </script>

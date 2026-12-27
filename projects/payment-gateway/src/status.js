@@ -15,7 +15,9 @@ const ORDER = {
 // expired order must never become paid).
 const ALLOWED = {
   [ORDER.PENDING]: [ORDER.PAID, ORDER.FAILED, ORDER.EXPIRED],
-  [ORDER.PAID]: [ORDER.PARTIALLY_REFUNDED, ORDER.REFUNDED],
+  // A paid order can still fail: a captured card payment can be cancelled before
+  // settlement, and Midtrans documents rare reversals (settlement -> deny).
+  [ORDER.PAID]: [ORDER.FAILED, ORDER.PARTIALLY_REFUNDED, ORDER.REFUNDED],
   [ORDER.PARTIALLY_REFUNDED]: [ORDER.REFUNDED],
   [ORDER.FAILED]: [],
   [ORDER.EXPIRED]: [],

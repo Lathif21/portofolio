@@ -8,13 +8,17 @@ const fakeMode = process.env.FAKE_GATEWAY === '1';
 
 let serverKey = process.env.MIDTRANS_SERVER_KEY;
 let clientKey = process.env.MIDTRANS_CLIENT_KEY;
+// Accounts opened before 28 October 2026 may have one value for both keys.
+let signatureKey = process.env.MIDTRANS_SIGNATURE_KEY || serverKey;
 let snap;
 
 if (fakeMode) {
   // Local load-test mode: no Midtrans account and no network calls.
   const { createFakeSnap } = require('./fakeSnap');
-  serverKey = serverKey || 'SB-Mid-server-local-load-test';
-  clientKey = clientKey || 'SB-Mid-client-local-load-test';
+  // Fixed keys, so a real .env file cannot break the signatures made by the load tests.
+  serverKey = 'SB-Mid-server-local-load-test';
+  clientKey = 'SB-Mid-client-local-load-test';
+  signatureKey = serverKey;
   snap = createFakeSnap();
   console.log('FAKE_GATEWAY=1: payments are simulated, Midtrans is not contacted.');
 } else {
@@ -30,7 +34,7 @@ if (fakeMode) {
   snap = new midtransClient.Snap({ isProduction: false, serverKey, clientKey });
 }
 
-const app = createApp({ serverKey, clientKey, snap });
+const app = createApp({ serverKey, signatureKey, clientKey, snap });
 
 app.listen(port, () => {
   console.log(`Checkout lab running on http://localhost:${port}`);

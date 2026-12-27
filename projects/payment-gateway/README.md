@@ -8,9 +8,10 @@ testing a payment flow: order creation, payment methods, webhook handling and se
 ## What this project shows
 
 - **Test design:** a test matrix of payment methods x scenarios (`docs/test-matrix.md`)
-- **API testing:** 20 automated tests for orders and webhook rules (`npm test`) plus a Postman collection
+- **API testing:** 22 automated tests for orders and webhook rules (`npm test`) plus a Postman collection
 - **Security thinking:** forged webhook, price tampering, amount mismatch, replay (`docs/security-checks.md`)
-- **Bug reporting:** a reusable template (`docs/bug-report-template.md`)
+- **Bug reporting:** four bugs found, fixed and retested (`docs/bugs/`)
+- **Write-up:** [what I learned about webhooks](docs/webhooks-what-i-learned.md)
 
 ## How the flow works
 
@@ -35,7 +36,8 @@ The tests use a fake Snap client, so they run offline.
 ## Run the real sandbox flow
 
 1. Create a free Midtrans account and open the **Sandbox** environment.
-2. Copy `.env.example` to `.env` and paste your sandbox Server Key and Client Key.
+2. Copy `.env.example` to `.env` and paste your sandbox Server Key, Client Key and Signature Secret Key
+   (Settings > Access Keys).
 3. `npm start`, then open http://localhost:3000
 4. For webhooks to reach your PC, expose it with a tunnel (for example ngrok) and set
    the sandbox **Payment Notification URL** to `https://<your-tunnel>/api/notifications`.
@@ -48,14 +50,22 @@ and nothing is sent to Midtrans. It is used by `projects/performance-testing`.
 
 ## Postman
 
-Import `postman/payment-gateway.postman_collection.json`, set the `serverKey` collection variable
-to your sandbox server key, and run the collection against the running app.
+Import `postman/payment-gateway.postman_collection.json`, set the `signatureKey` collection variable
+to your sandbox Signature Secret Key, and run the collection against the running app.
 
-## Add to your portfolio
+In fake-gateway mode, use `SB-Mid-server-local-load-test` instead.
 
-- Screenshots of each row in the test matrix
-- One real bug report written with the template (even a small UX issue counts)
-- A short write-up: "What I learned about webhooks" and the known gaps listed in `docs/security-checks.md`
+## Results (2026-12-27)
+
+22 automated tests and all 7 Postman checks pass. The Postman run used fake-gateway mode.
+The payment methods in `docs/test-matrix.md` still have to be tested in the Midtrans sandbox.
+
+| Bug | Summary | Severity | Status |
+|-----|---------|----------|--------|
+| [BUG-001](docs/bugs/BUG-001.md) | Genuine notifications rejected when the signature key is separate | Critical | Fixed |
+| [BUG-002](docs/bugs/BUG-002.md) | Double-clicking "Pay now" creates two orders | Major | Fixed |
+| [BUG-003](docs/bugs/BUG-003.md) | Orders created for products that do not exist | Minor | Fixed |
+| [BUG-004](docs/bugs/BUG-004.md) | Order stays paid after the card payment is cancelled | Major | Fixed |
 
 ## Project layout
 
