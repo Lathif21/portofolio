@@ -26,8 +26,6 @@ Each project keeps its automated tests in `tests/`, its documents in `docs/`, an
 ## Documentation
 
 - [Learning guide](docs/learning-guide.md): how each project works and why, with exercises
-- [Completion checklist](docs/completion-checklist.md): finish the open evidence items
-- [Interview notes](docs/interview-notes.md): explain the projects and answer common questions
 
 ## How the projects connect
 
@@ -37,7 +35,7 @@ Each project keeps its automated tests in `tests/`, its documents in `docs/`, an
 
 ## Status of each project (update as you finish)
 
-- [ ] QA Automation: manual cases executed, 2 bug reports written, CI green, report screenshot added
+- [x] QA Automation: manual cases executed, 5 bug reports written, CI green, report screenshot added
 - [ ] Security Lab: four write-ups finished with screenshots, one assembled report
 - [ ] Payment Gateway Lab: test matrix filled with sandbox results, one bug report, write-up on webhooks
 
