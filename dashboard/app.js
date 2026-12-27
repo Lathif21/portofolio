@@ -56,7 +56,7 @@
 
   function project(p, i) {
     var proof = p.proof && p.proof.length
-      ? '<div class="shots">' + p.proof.map(function (s) { return '<figure><img loading="lazy" src="' + esc(s.src) + '" alt="' + esc(s.caption) + '"><figcaption>' + esc(s.caption) + '</figcaption></figure>'; }).join('') + '</div>'
+      ? '<div class="shots">' + p.proof.map(function (s) { return '<figure><button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge image: ' + esc(s.caption) + '"><img loading="lazy" src="' + esc(s.src) + '" alt="' + esc(s.caption) + '"></button><figcaption>' + esc(s.caption) + '</figcaption></figure>'; }).join('') + '</div>'
       : '<div class="empty">No screenshots yet. They are added as each step is completed.</div>';
     return '<a class="back" href="#overview">&larr; All projects</a><div class="ph"><p class="meta">' + pid(i) + ' · <i class="mk' + (p.status === 'done' ? ' done' : '') + '"></i>' + status(p.status) + '</p>' +
       '<h1>' + esc(p.title) + '</h1><p class="lead">' + esc(p.subtitle) + '. ' + esc(p.summary) + '</p>' +
@@ -70,7 +70,25 @@
       '<section>' + lab('04', 'Proof') + proof + '</section>';
   }
 
+  // Proof image popup. The native dialog handles Esc, focus trapping and focus return.
+  var viewer = document.getElementById('viewer');
+  var viewerImg = viewer.querySelector('img');
+  app.addEventListener('click', function (e) {
+    var shot = e.target.closest('.shot');
+    if (!shot) return;
+    var img = shot.querySelector('img');
+    viewerImg.src = img.getAttribute('src');
+    viewerImg.alt = img.alt;
+    viewer.querySelector('p').textContent = img.alt;
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', function (e) {
+    // A click on the dialog element itself is a click on the area around the image.
+    if (e.target === viewer || e.target.closest('.close')) viewer.close();
+  });
+
   function render() {
+    if (viewer.open) viewer.close();
     var id = (location.hash || '#overview').slice(1);
     var idx = -1;
     P.projects.forEach(function (x, i) { if (x.id === id) idx = i; });
