@@ -18,7 +18,7 @@ projects/
   qa-automation/     Playwright suite, test plan and test cases
   security-lab/      DVWA lab, pytest checks, write-ups
   payment-gateway/   checkout app, API tests, Postman collection
-  performance-testing/ JMeter plan, load script, results template
+  performance-testing/ JMeter plan, load script, results
 ```
 
 Each project keeps its automated tests in `tests/`, its documents in `docs/`, and its setup steps in its own README.
@@ -36,8 +36,10 @@ Each project keeps its automated tests in `tests/`, its documents in `docs/`, an
 ## Status of each project (update as you finish)
 
 - [x] QA Automation: manual cases executed, 5 bug reports written, CI green, report screenshot added
-- [ ] Security Lab: four write-ups finished with screenshots, one assembled report
-- [ ] Payment Gateway Lab: test matrix filled with sandbox results, one bug report, write-up on webhooks
+- [x] Security Lab: four write-ups with screenshots, sqlmap results, one assembled report
+- [ ] Security Lab: Burp Suite part of write-up 05
+- [x] Payment Gateway Lab: test matrix filled with sandbox results, six bug reports, write-up on webhooks
+- [x] Performance Testing: smoke, load and stress runs with findings (soak run not done)
 
 ## Ground rules
 

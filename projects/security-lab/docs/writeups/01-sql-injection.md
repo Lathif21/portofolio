@@ -2,7 +2,7 @@
 
 **Target:** DVWA (local Docker), security level: low
 **Category:** OWASP A03:2021 Injection
-**Status:** technical analysis complete. Add your own screenshots in the Evidence section.
+**Status:** confirmed at Low and blocked at Impossible, 2026-12-28
 
 ## Summary
 The "User ID" field puts the typed value straight into an SQL query. A crafted value changes the meaning of the query and returns rows that should not be shown.
@@ -14,7 +14,24 @@ The "User ID" field puts the typed value straight into an SQL query. A crafted v
 4. Enter `1' UNION SELECT user, password FROM users#`. User names and password hashes from another table appear in the output.
 
 ## Evidence
-Add screenshots of steps 2, 3 and 4 here.
+| Input | Rows returned |
+|---|---|
+| `1` | 1 |
+| `1' OR '1'='1` | 5 |
+| `1' UNION SELECT user, password FROM users#` | 6 (1 normal row and 5 password hashes) |
+
+Every user is returned:
+
+![All users returned](../evidence/01-sqli-all-users.png)
+
+The password table is reached. The hashes are hidden in this image:
+
+![Password hashes reached](../evidence/01-sqli-union.png)
+
+At Impossible, the same input returns nothing:
+
+![Attack blocked](../evidence/01-sqli-impossible.png)
+
 Automated proof: `tests/test_dvwa_vulnerabilities.py::test_sqli_low_returns_every_user`.
 
 ## Root cause
@@ -45,7 +62,7 @@ Likelihood is high and impact is high, so this is handled as a top priority.
 2. **Validate the input type.** An ID should be a number.
 3. **Least privilege.** The web app's database user should not be able to read tables it does not need, or write where it only reads.
 
-DVWA's Impossible level does the first two. It uses a PDO prepared statement (`WHERE user_id = :id`) and checks that the value is numeric. It also requires an anti-CSRF token.
+DVWA's Impossible level does the first two. It uses a PDO prepared statement (`WHERE user_id = (:id) LIMIT 1`) and checks that the value is numeric. It also requires an anti-CSRF token.
 
 ## How to retest
 ```
@@ -55,4 +72,4 @@ pytest tests -k sqli
 - Impossible: a normal request returns one row (the control), and the injected request returns none.
 
 ## What I learned
-Write 3 to 5 sentences in your own words: why string joining is the problem, and why validation alone is not enough.
+The database receives one string, so it cannot know which part came from the user. A prepared statement solves this because the query and the value are sent separately. Checking that an ID is a number helps, but it does not work for fields such as names, where a quote is normal (O'Brien). So validation is a second layer and the prepared statement is the real fix.

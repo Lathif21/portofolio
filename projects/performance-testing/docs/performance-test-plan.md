@@ -12,7 +12,7 @@
 2. `POST /api/notifications` with a correctly signed settlement webhook
 3. `GET /api/orders/:id` and confirm the status is `paid`
 
-A 300 ms think time sits between iterations in JMeter.
+A 300 ms think time sits between iterations in JMeter. The Node script has no think time, so it is used for stress runs.
 
 ## 3. Load profiles
 | Profile | Users | Ramp-up | Duration | Purpose |

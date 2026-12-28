@@ -38,7 +38,7 @@ def dvwa():
         timeout=10,
     )
     # DVWA keeps the difficulty in a cookie. "low" is the intentionally weak level.
-    s.cookies.set("security", "low")
+    set_security(s, "low")
     check = s.get(f"{BASE_URL}/index.php", timeout=10)
     if "Logout" not in check.text:
         pytest.skip("Could not log in. Open /setup.php once, click 'Create / Reset Database', then retry.")
@@ -47,4 +47,6 @@ def dvwa():
 
 
 def set_security(session, level: str):
-    session.cookies.set("security", level)
+    # DVWA sets its own "security" cookie at login. Without the same domain and path, requests
+    # would keep both cookies and send both, and DVWA would stay at its default level.
+    session.cookies.set("security", level, domain=urlparse(BASE_URL).hostname, path="/")

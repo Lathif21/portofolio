@@ -13,7 +13,7 @@ that a normal request works, and only then check that the attack is blocked.
 import pytest
 from bs4 import BeautifulSoup
 
-from conftest import set_security
+from conftest import PASSWORD, set_security
 
 
 def get(session, path, **params):
@@ -94,3 +94,28 @@ def test_command_injection_impossible_rejects_extra_command(dvwa):
     assert r.status_code == 200
     assert "Ping a device" in r.text, "page must have loaded normally"
     assert "INJECTED_MARKER" not in r.text
+
+
+# ---------- CSRF ----------
+# These requests "change" the password to the one already in use, so the lab login keeps working.
+
+CSRF_PATH = "/vulnerabilities/csrf/"
+SAME_PASSWORD = {"password_new": PASSWORD, "password_conf": PASSWORD, "Change": "Change"}
+
+
+def test_csrf_low_changes_password_without_token(dvwa):
+    set_security(dvwa, "low")
+    r = get(dvwa, CSRF_PATH, **SAME_PASSWORD)
+    assert "Password Changed." in r.text
+
+
+def test_csrf_impossible_needs_token_and_current_password(dvwa):
+    set_security(dvwa, "impossible")
+    control = get(dvwa, CSRF_PATH, password_current=PASSWORD, user_token=fresh_token(dvwa, CSRF_PATH), **SAME_PASSWORD)
+    assert "Password Changed." in control.text, "control request must work, or this test proves nothing"
+
+    no_token = get(dvwa, CSRF_PATH, password_current=PASSWORD, **SAME_PASSWORD)
+    assert "Password Changed." not in no_token.text
+
+    no_current_password = get(dvwa, CSRF_PATH, user_token=fresh_token(dvwa, CSRF_PATH), **SAME_PASSWORD)
+    assert "current password incorrect" in no_current_password.text

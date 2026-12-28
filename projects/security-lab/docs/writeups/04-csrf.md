@@ -2,7 +2,7 @@
 
 **Target:** DVWA (local Docker), security level: low
 **Category:** OWASP A01:2021 Broken Access Control (CSRF)
-**Status:** technical analysis complete. This one has no automated check yet. Writing one is a good exercise.
+**Status:** confirmed at Low and blocked at Impossible, 2026-12-28
 
 ## Summary
 The "change password" action is a plain GET request with no secret token. If a logged-in user opens a page or link that triggers that request, the password changes without their knowledge.
@@ -12,12 +12,31 @@ The "change password" action is a plain GET request with no secret token. If a l
 2. Change the password to `test1234` and look at the address bar. The new password is in the URL:
    `.../csrf/?password_new=test1234&password_conf=test1234&Change=Change`
 3. Open that same URL in a new tab while still logged in. The password changes again.
-4. Reasoning step: a malicious page could load that URL with a hidden image tag, and the browser would send your login cookie along.
+4. Open a page on another site that contains a link to that URL, and click the link. The password changes.
 
 Do this only on your own local lab, and reset the DVWA password afterwards.
 
 ## Evidence
-Add screenshots of steps 2 and 3.
+The attack page ran on `localhost:8099`, which the browser treats as a different site from `127.0.0.1:4280`. "Password changed" was checked by logging in with the new password.
+
+| Attack from the other site | Low | Impossible |
+|---|---|---|
+| Click on a link | **Password changed** | Blocked |
+| Hidden image | Blocked by the browser | Blocked |
+| Session cookie | No `SameSite` setting | `SameSite=Strict` |
+
+The attack page:
+
+![Page on another site](../evidence/04-csrf-other-site.png)
+
+After the click, at Low:
+
+![Password changed](../evidence/04-csrf-low.png)
+
+The hidden image is the classic example, but it failed here. Chromium treats a cookie with no `SameSite` setting as `Lax`: it is not sent with images from other sites, but it is sent when the user clicks a link.
+
+Automated proof: `test_csrf_low_changes_password_without_token`.
+
 
 ## Root cause
 The server trusts any request that carries a valid session cookie. Browsers attach cookies automatically, even when the request comes from another site. Nothing in the request proves that the user meant to send it.
@@ -31,13 +50,13 @@ The server trusts any request that carries a valid session cookie. Browsers atta
 3. **Ask for the current password** before a sensitive change.
 4. **Use POST** for actions that change state (necessary, but not enough alone).
 
-DVWA's Impossible level requires the current password and a token.
+DVWA's Impossible level requires the current password and a token, and sets the session cookie to `SameSite=Strict`.
 
-## How to retest (manual)
-At Impossible level, the same URL no longer works without the current password and a valid token.
-
-## Extension exercise
-Write a pytest check that sends the change-password request without a token at Low (works) and at Impossible (rejected).
+## How to retest
+```
+pytest tests -k csrf
+```
+At Impossible, a request with a token and the current password works (the control). It fails if either one is missing.
 
 ## What I learned
-Explain in your own words why a token stops the attack even though the browser still sends the cookie.
+The browser adds the cookie by itself, so a cookie only shows who the user is, not that they meant to send the request. The token is different: it is inside the real page, and another site cannot read it. Without the token the server can reject the request, even when the cookie is valid. Browser defaults helped against the hidden image but not against the link, so the server still needs its own check.

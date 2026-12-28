@@ -71,8 +71,13 @@
           </elementProp>
           <stringProp name="HTTPSampler.path">/api/orders</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
         </HTTPSamplerProxy>
         <hashTree>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Think time 300 ms" enabled="true">
+            <stringProp name="ConstantTimer.delay">300</stringProp>
+          </ConstantTimer>
+          <hashTree/>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Status is 201" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">201</stringProp>
@@ -91,21 +96,6 @@
           <hashTree/>
         </hashTree>
 
-        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Sign webhook (SHA-512)" enabled="true">
-          <stringProp name="scriptLanguage">groovy</stringProp>
-          <stringProp name="parameters"></stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="cacheKey">true</stringProp>
-          <stringProp name="script">import java.security.MessageDigest
-
-// signature_key = SHA512(order_id + status_code + gross_amount + serverKey)
-def text = vars.get("orderId") + "200" + vars.get("amount") + ".00" + vars.get("serverKey")
-def digest = MessageDigest.getInstance("SHA-512").digest(text.getBytes("UTF-8"))
-vars.put("signature", digest.collect { String.format("%02x", it) }.join())
-SampleResult.setResponseData("signed", "UTF-8")</stringProp>
-        </JSR223Sampler>
-        <hashTree/>
-
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="2 Payment webhook (settlement)" enabled="true">
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
@@ -119,8 +109,22 @@ SampleResult.setResponseData("signed", "UTF-8")</stringProp>
           </elementProp>
           <stringProp name="HTTPSampler.path">/api/notifications</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
         </HTTPSamplerProxy>
         <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Sign webhook (SHA-512)" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import java.security.MessageDigest
+
+// signature_key = SHA512(order_id + status_code + gross_amount + serverKey)
+def text = vars.get("orderId") + "200" + vars.get("amount") + ".00" + vars.get("serverKey")
+def digest = MessageDigest.getInstance("SHA-512").digest(text.getBytes("UTF-8"))
+vars.put("signature", digest.collect { String.format("%02x", it) }.join())</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Status is 200" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">200</stringProp>
@@ -135,6 +139,7 @@ SampleResult.setResponseData("signed", "UTF-8")</stringProp>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="3 Read order back" enabled="true">
           <stringProp name="HTTPSampler.path">/api/orders/${orderId}</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
         </HTTPSamplerProxy>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Order is paid" enabled="true">
@@ -148,10 +153,6 @@ SampleResult.setResponseData("signed", "UTF-8")</stringProp>
           <hashTree/>
         </hashTree>
 
-        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Think time 300 ms" enabled="true">
-          <stringProp name="ConstantTimer.delay">300</stringProp>
-        </ConstantTimer>
-        <hashTree/>
       </hashTree>
     </hashTree>
   </hashTree>

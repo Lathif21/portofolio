@@ -16,6 +16,15 @@ Practice web security testing on a deliberately vulnerable app that runs **only 
 - A **report template** in a professional format
 - A **ZAP baseline scan** workflow for your own apps (`.github/workflows/security-zap-baseline.yml`, manual run only). This is the bridge to the QA portfolio
 
+## Results (2026-12-28)
+
+- [Assessment report](docs/report-dvwa.md): 4 findings, all confirmed at Low and blocked at Impossible
+- [ZAP baseline scan](docs/zap-baseline-result.md) of my own checkout app: 9 warnings, 0 failures
+- 8 of 8 pytest checks pass
+- Still to do: the Burp Suite part of write-up 05
+
+**A bug in my own tests:** the Low checks failed at first because the session sent two `security` cookies, so DVWA stayed at Impossible. The fix is in `tests/conftest.py`.
+
 ## Start the lab
 
 ```
@@ -41,9 +50,9 @@ If DVWA changes its page text in a new version, adjust the assertions in `tests/
 ## Suggested order of work
 
 1. Do each challenge by hand first, then read the "View Source" button.
-2. Fill in the write-ups in `docs/writeups/` with your own screenshots and wording.
-3. Repeat at the Impossible level and describe how the fix works.
-4. Assemble one report from `docs/pentest-report-template.md`.
+2. Compare your results with the write-ups in `docs/writeups/`.
+3. Repeat at the Impossible level and read how the fix works.
+4. Read the [assessment report](docs/report-dvwa.md).
 5. Next step: an OWASP Juice Shop assessment, using the same report template.
 
 ## Layout
@@ -52,5 +61,6 @@ If DVWA changes its page text in a new version, adjust the assertions in `tests/
 docker-compose.yml   local DVWA + database
 tests/               pytest evidence checks
 docs/writeups/       template and starter write-ups
-docs/                pentest report template
+docs/evidence/       screenshots
+docs/                assessment report, ZAP result, report template
 ```
